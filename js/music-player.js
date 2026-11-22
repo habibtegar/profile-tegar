@@ -7,6 +7,11 @@
             src: "music/What If I Call.mp3"
         },
         {
+            title: "Firasat",
+            artist: "Marcell",
+            src: "music/Firasat.mp3"
+        },
+        {
             title: "Disillusioned",
             artist: "Daniel Caesar",
             src: "music/Disillusioned.mp3"
