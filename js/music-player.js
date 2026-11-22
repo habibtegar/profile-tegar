@@ -2,19 +2,14 @@
 
     const playlist = [
         {
-            title: "What If I Call",
-            artist: "Alex Christon",
-            src: "music/What If I Call.mp3"
-        },
-        {
             title: "Firasat",
             artist: "Marcell",
             src: "music/Firasat.mp3"
         },
         {
-            title: "Disillusioned",
-            artist: "Daniel Caesar",
-            src: "music/Disillusioned.mp3"
+            title: "Tunggu aku di jakarta",
+            artist: "Sheila on 7",
+            src: "music/Jakarta.mp3"
         },
         {
             title: "Berdansalah, karir ini tak ada artinya",
@@ -35,6 +30,11 @@
             title: "Everything You Are",
             artist: "Hindia",
             src: "music/everything u are.mp3"
+        },
+        {
+            title: "What If I Call",
+            artist: "Alex Christon",
+            src: "music/What If I Call.mp3"
         },
         {
             title: "Teh Hijau",
