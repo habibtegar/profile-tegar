@@ -23,8 +23,10 @@ function sanitizeUrl(url) {
 
 function getTechIcon(name) {
   const lower = name.toLowerCase();
+  if (lower.includes('typescript') || lower === 'ts') return "<i class='bx bxl-typescript'></i>";
   if (lower.includes('react')) return "<i class='bx bxl-react'></i>";
   if (lower.includes('vite')) return "<i class='bx bxs-zap'></i>";
+  if (lower.includes('recharts') || lower.includes('chart')) return "<i class='bx bx-line-chart'></i>";
   if (lower.includes('tailwind')) return "<i class='bx bxl-tailwind-css'></i>";
   if (lower.includes('html')) return "<i class='bx bxl-html5'></i>";
   if (lower.includes('css')) return "<i class='bx bxl-css3'></i>";
@@ -98,7 +100,13 @@ function renderProjects(projects) {
         `;
       }
 
-      const webpUrl = imageUrl.replace(/\.(png|jpe?g)$/i, '.webp');
+      const imageMediaHtml = project.webpUrl
+        ? `<picture>
+              <source srcset="${escapeHtml(project.webpUrl)}" type="image/webp" />
+              <img src="${escapeHtml(imageUrl)}" alt="${safeTitle} - ${safeDesc.slice(0, 75)} web application preview" loading="eager" decoding="async" width="600" height="380" onerror="this.onerror=null;if(this.parentElement.tagName==='PICTURE'){this.parentElement.querySelectorAll('source').forEach(function(s){s.remove();});}this.src='img/placeholder.png'" />
+            </picture>`
+        : `<img src="${escapeHtml(imageUrl)}" alt="${safeTitle} - ${safeDesc.slice(0, 75)} web application preview" loading="eager" decoding="async" width="600" height="380" onerror="this.onerror=null;this.src='img/placeholder.png'" />`;
+
       const cardHtml = `
         <div class="project-card" data-card-index="${globalIdx}" data-project-index="${originalIdx}" data-clone="${isClone}" data-aos="fade-up" data-aos-delay="${delay}">
           <!-- Browser Frame Mockup -->
@@ -109,13 +117,10 @@ function renderProjects(projects) {
                 <span class="browser-dot dot-yellow"></span>
                 <span class="browser-dot dot-green"></span>
               </div>
-              <span class="browser-address-bar">${addressUrl}</span>
+              <span class="browser-address-bar">${escapeHtml(addressUrl)}</span>
             </div>
             <div class="project-image-wrap">
-              <picture>
-                <source srcset="${webpUrl}" type="image/webp" />
-                <img src="${imageUrl}" alt="${project.title} - ${project.desc.slice(0, 75)} web application preview" loading="lazy" decoding="async" width="600" height="380" onerror="this.src='img/placeholder.png'" />
-              </picture>
+              ${imageMediaHtml}
             </div>
           </div>
           <div class="project-content">

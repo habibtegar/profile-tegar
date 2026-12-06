@@ -13,6 +13,7 @@ const projectsData = [
     demoLink: "https://simas-smkn1ciomas.vercel.app/",
     githubLink: "https://github.com/habibtegar/simas-react",
     imageUrl: "img/simas.app.png",
+    webpUrl: "img/simas.app.webp",
     addressUrl: "simas-smkn1ciomas.app",
     featured: true,
     order: 1
@@ -26,9 +27,23 @@ const projectsData = [
     demoLink: "https://cineva-movie.vercel.app/",
     githubLink: "https://github.com/habibtegar/Cineva",
     imageUrl: "img/cinevanew.png",
+    webpUrl: "img/cinevanew.webp",
     addressUrl: "cineva-movie.app",
     featured: true,
     order: 2
+  },
+    {
+    id: "fintrack",
+    title: "FinTrack",
+    category: "FINANCE WEB APP",
+    desc: "A modern personal finance management application designed to help users track income, manage expenses, monitor transactions, and understand their financial activities through an intuitive dashboard.",
+    techStack: ["TypeScript", "React", "Vite", "Recharts"],
+    demoLink: "https://fintrack-financials.vercel.app/",
+    githubLink: "https://github.com/habibtegar/FinTrack",
+    imageUrl: "img/fintrack.png",
+    addressUrl: "fintrack-financials.vercel.app",
+    featured: true,
+    order: 3
   },
   {
     id: "smart-school",
@@ -39,9 +54,10 @@ const projectsData = [
     demoLink: "https://sdnlaladon3.biz.id/",
     githubLink: "https://github.com/rafiqialthafr/sdn_laladon03",
     imageUrl: "img/smartschool.png",
+    webpUrl: "img/smartschool.webp",
     addressUrl: "sdnlaladon3.biz.id",
     featured: true,
-    order: 3
+    order: 4
   },
   {
     id: "kopisenja",
@@ -52,8 +68,9 @@ const projectsData = [
     demoLink: "https://habibtegar.github.io/kopisenja/",
     githubLink: "https://github.com/habibtegar/kopisenja",
     imageUrl: "img/kopisenja.png",
+    webpUrl: "img/kopisenja.webp",
     addressUrl: "kopisenja.app",
     featured: true,
-    order: 4
+    order: 5
   }
 ];
