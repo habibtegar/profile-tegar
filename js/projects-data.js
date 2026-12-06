@@ -25,8 +25,8 @@ const projectsData = [
     techStack: ["React", "Vite", "TMDB API", "Tailwind CSS"],
     demoLink: "https://cineva-movie.vercel.app/",
     githubLink: "https://github.com/habibtegar/Cineva",
-    imageUrl: "img/cinevanew.png",
-    webpUrl: "img/cinevanew.webp",
+    imageUrl: "img/cineva.png",
+    webpUrl: "img/cineva.png",
     addressUrl: "cineva-movie.app",
     featured: true,
     order: 2
