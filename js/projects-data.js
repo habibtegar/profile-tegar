@@ -41,7 +41,7 @@ const projectsData = [
     demoLink: "https://fintrack-financials.vercel.app/",
     githubLink: "https://github.com/habibtegar/FinTrack",
     imageUrl: "img/fintrack.png",
-    addressUrl: "fintrack-financials.vercel.app",
+    addressUrl: "fintrack.app",
     featured: true,
     order: 3
   },
