@@ -129,14 +129,9 @@
 
     // If reduced motion is requested, reveal all elements immediately and exit
     if (prefersReducedMotion) {
-        document.querySelectorAll('[data-aos], .matrix-col, .project-card, .projects-slider-container, .section-header, .about-word, .hero-name-line, .info-item, .social-dir-card').forEach((el) => {
+        document.querySelectorAll('[data-aos], .matrix-col, .project-card, .projects-slider-container, .section-header, .about-eyebrow, .about-intro-heading, .about-bio, .dossier-header-label, .dossier-item, .about-word, .hero-name-line, .info-item, .social-dir-card').forEach((el) => {
             el.style.opacity = '1';
             el.style.transform = 'none';
-        });
-        const statNumbers = document.querySelectorAll('.editorial-stats-strip .stat-number[data-count]');
-        statNumbers.forEach((el) => {
-            const count = el.getAttribute('data-count') || '0';
-            el.textContent = count + '+';
         });
         return;
     }
@@ -305,21 +300,19 @@
         }
     });
 
-    // 4. ABOUT SECTION SCROLL-REVERSE SCRUB
-    // 4A. Left Column (Portrait & Stats Strip)
-    const aboutPhoto = document.querySelector('.about-photo-wrapper');
-    if (aboutPhoto) {
-        gsap.fromTo(aboutPhoto,
-            { opacity: 0, y: 32, scale: 0.96 },
+    // 4. ABOUT SECTION SCROLL-REVERSE SCRUB (Modern Editorial Dossier)
+    const aboutEyebrow = document.querySelector('.about-eyebrow');
+    if (aboutEyebrow) {
+        gsap.fromTo(aboutEyebrow,
+            { opacity: 0, y: 18 },
             {
                 opacity: 1,
                 y: 0,
-                scale: 1,
                 ease: 'power1.out',
                 scrollTrigger: {
-                    trigger: aboutPhoto,
+                    trigger: aboutEyebrow,
                     start: 'top 93%',
-                    end: 'top 68%',
+                    end: 'top 72%',
                     scrub: 0.8,
                     invalidateOnRefresh: true
                 }
@@ -327,61 +320,16 @@
         );
     }
 
-    const statsStrip = document.querySelector('.editorial-stats-strip');
-    if (statsStrip) {
-        const statItems = statsStrip.querySelectorAll('.stat-item');
-        gsap.fromTo(statItems.length ? statItems : statsStrip,
+    const aboutIntroHeading = document.querySelector('.about-intro-heading');
+    if (aboutIntroHeading) {
+        gsap.fromTo(aboutIntroHeading,
             { opacity: 0, y: 24 },
             {
                 opacity: 1,
                 y: 0,
-                stagger: 0.08,
                 ease: 'power1.out',
                 scrollTrigger: {
-                    trigger: statsStrip,
-                    start: 'top 94%',
-                    end: 'top 70%',
-                    scrub: 0.8,
-                    invalidateOnRefresh: true
-                }
-            }
-        );
-    }
-
-    // 4B. Subtle Counting Effect on Statistics (Bidirectional ScrollTrigger)
-    const statNumbers = document.querySelectorAll('.editorial-stats-strip .stat-number[data-count]');
-    if (statNumbers.length) {
-        statNumbers.forEach((statEl) => {
-            const targetVal = parseInt(statEl.getAttribute('data-count'), 10) || 0;
-            const counterObj = { val: 0 };
-
-            gsap.to(counterObj, {
-                val: targetVal,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '.editorial-stats-strip',
-                    start: 'top 94%',
-                    end: 'top 68%',
-                    scrub: 0.8
-                },
-                onUpdate: () => {
-                    statEl.textContent = Math.round(counterObj.val) + '+';
-                }
-            });
-        });
-    }
-
-    // 4C. About Lead Card & Word-by-word Scrub
-    const aboutLeadCard = document.querySelector('.about-lead-card');
-    if (aboutLeadCard) {
-        gsap.fromTo(aboutLeadCard,
-            { opacity: 0, y: 28 },
-            {
-                opacity: 1,
-                y: 0,
-                ease: 'power1.out',
-                scrollTrigger: {
-                    trigger: aboutLeadCard,
+                    trigger: aboutIntroHeading,
                     start: 'top 93%',
                     end: 'top 70%',
                     scrub: 0.8,
@@ -397,17 +345,17 @@
         if (wordSpans.length) {
             gsap.fromTo(
                 wordSpans,
-                { opacity: 0.25, color: 'var(--text-muted)' },
+                { opacity: 0.45, color: 'var(--text-muted)' },
                 {
                     opacity: 1,
-                    color: 'var(--text-primary)',
-                    stagger: 0.04,
+                    color: 'var(--text-secondary)',
+                    stagger: 0.03,
                     ease: 'none',
                     scrollTrigger: {
                         trigger: aboutLead,
-                        start: 'top 88%',
-                        end: 'bottom 45%',
-                        scrub: 0.75,
+                        start: 'top 92%',
+                        end: 'top 62%',
+                        scrub: 0.7,
                         invalidateOnRefresh: true
                     }
                 }
@@ -415,11 +363,10 @@
         }
     }
 
-    // 4D. Secondary Biography Text Entrance
-    const aboutBioText = document.querySelector('.about-lead-card .about-text');
+    const aboutBioText = document.querySelector('.about-bio .about-text');
     if (aboutBioText) {
         gsap.fromTo(aboutBioText,
-            { opacity: 0, y: 22 },
+            { opacity: 0, y: 20 },
             {
                 opacity: 1,
                 y: 0,
@@ -435,76 +382,47 @@
         );
     }
 
-    // 4E. Directory List Stagger Scrub
-    const directoryList = document.querySelector('.about-directory-list');
-    if (directoryList) {
-        const directoryRows = directoryList.querySelectorAll('.directory-row');
-        if (directoryRows.length) {
-            gsap.fromTo(directoryRows,
-                { opacity: 0, x: 26 },
-                {
-                    opacity: 1,
-                    x: 0,
-                    stagger: 0.08,
-                    ease: 'power1.out',
-                    scrollTrigger: {
-                        trigger: directoryList,
-                        start: 'top 92%',
-                        end: 'top 66%',
-                        scrub: 0.8,
-                        invalidateOnRefresh: true
-                    }
-                }
-            );
-        }
-    }
+    const aboutDossier = document.querySelector('.about-dossier-col');
+    if (aboutDossier) {
+        const dossierLabel = aboutDossier.querySelector('.dossier-header-label');
+        const dossierItems = aboutDossier.querySelectorAll('.dossier-item');
 
-    // 4F. Skills Pills Stagger Pop Scrub
-    const skillsPills = document.querySelector('.skills-pills');
-    if (skillsPills) {
-        const pills = skillsPills.querySelectorAll('.skill-pill');
-        if (pills.length) {
-            gsap.fromTo(pills,
-                { opacity: 0, scale: 0.88, y: 15 },
-                {
-                    opacity: 1,
-                    scale: 1,
-                    y: 0,
-                    stagger: 0.03,
-                    ease: 'power1.out',
-                    scrollTrigger: {
-                        trigger: skillsPills,
-                        start: 'top 94%',
-                        end: 'top 72%',
-                        scrub: 0.8,
-                        invalidateOnRefresh: true
-                    }
-                }
-            );
-        }
-    }
-
-    // 4G. About Action Buttons Scrub
-    const aboutActions = document.querySelector('.about-actions');
-    if (aboutActions) {
-        const actionBtns = aboutActions.querySelectorAll('.btn');
-        if (actionBtns.length) {
-            gsap.fromTo(actionBtns,
-                { opacity: 0, y: 18 },
+        if (dossierLabel) {
+            gsap.fromTo(dossierLabel,
+                { opacity: 0, y: 16 },
                 {
                     opacity: 1,
                     y: 0,
-                    stagger: 0.08,
                     ease: 'power1.out',
                     scrollTrigger: {
-                        trigger: aboutActions,
+                        trigger: dossierLabel,
                         start: 'top 95%',
-                        end: 'top 74%',
+                        end: 'top 76%',
                         scrub: 0.8,
                         invalidateOnRefresh: true
                     }
                 }
             );
+        }
+
+        if (dossierItems.length) {
+            dossierItems.forEach((item) => {
+                gsap.fromTo(item,
+                    { opacity: 0, y: 16 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        ease: 'power1.out',
+                        scrollTrigger: {
+                            trigger: item,
+                            start: 'top 96%',
+                            end: 'top 76%',
+                            scrub: 0.75,
+                            invalidateOnRefresh: true
+                        }
+                    }
+                );
+            });
         }
     }
 

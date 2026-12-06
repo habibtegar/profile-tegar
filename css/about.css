@@ -1,5 +1,5 @@
 /* ============================================
-   ABOUT CSS — Refined Modern Editorial Layout
+   ABOUT CSS — Modern Editorial Dossier Layout
    Habib Tegar Portfolio
    ============================================ */
 
@@ -14,420 +14,250 @@
     margin: 0 auto;
 }
 
-/* ===== BALANCED ASYMMETRIC ABOUT GRID ===== */
-.about-grid {
-    display: grid;
-    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-    gap: clamp(2.25rem, 4vw, 3.75rem);
-    align-items: start;
-}
-
-/* ===== LEFT COLUMN: Portrait & Typographic Metrics ===== */
-.about-left-col {
+/* ===== SECTION HEADER WITH SUBTLE META BADGE ===== */
+.about-header-bar {
     display: flex;
-    flex-direction: column;
-    gap: clamp(1.25rem, 2vw, 1.6rem);
-    width: 100%;
-    max-width: 360px;
-    will-change: transform;
-}
-
-.about-photo-wrapper {
-    position: relative;
-    width: 100%;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--surface-border);
-    box-shadow: var(--shadow-md);
-    transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.about-photo-wrapper:hover {
-    border-color: var(--surface-border-hover);
-    box-shadow: var(--shadow-lg);
-}
-
-.about-photo-meta {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--cyan);
-    padding: 0.6rem 0.95rem;
-    background: var(--bg-alt);
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+    margin-bottom: clamp(2.25rem, 4.2vw, 3.25rem);
     border-bottom: 1px solid var(--border-hairline);
-    user-select: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
 }
 
-.about-photo-meta::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--cyan);
-    display: inline-block;
-    box-shadow: 0 0 6px var(--cyan-glow);
+.about-header-main {
+    max-width: 720px;
 }
 
-[data-theme="light"] .about-photo-meta {
-    background: #f1f5f9;
-    border-bottom-color: rgba(0, 0, 0, 0.08);
+.about-header-main .section-title {
+    margin-bottom: 0;
 }
 
-.about-photo {
-    width: 100%;
-    aspect-ratio: 4 / 4.75;
-    object-fit: cover;
-    object-position: center top;
-    filter: grayscale(12%) contrast(1.04);
-    transition: filter 0.4s ease, transform 0.4s ease;
-    display: block;
-}
-
-.about-photo-wrapper:hover .about-photo {
-    filter: grayscale(0%) contrast(1.02);
-    transform: scale(1.02);
-}
-
-/* Typographic Metrics Strip (Unified with Portrait) */
-.editorial-stats-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    padding: 1.15rem 0.5rem;
-    border-top: 1px solid var(--border-hairline);
-    border-bottom: 1px solid var(--border-hairline);
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.stat-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.stat-number-wrap {
-    display: flex;
-    align-items: baseline;
-}
-
-.stat-number {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: clamp(1.65rem, 2.5vw, 2.2rem);
-    font-weight: 900;
-    color: var(--text-primary);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    margin-bottom: 0.35rem;
-}
-
-.stat-label {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    line-height: 1.35;
-}
-
-.stat-divider {
-    display: none;
-}
-
-/* ===== RIGHT COLUMN: Narrative, Directory Index & Actions ===== */
-.about-right-col {
-    display: flex;
-    flex-direction: column;
-}
-
-.about-lead-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.editorial-role-tag {
+.about-status-tag {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
+    padding: 0.48rem 0.9rem;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-full);
+    background: var(--surface);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.76rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--cyan);
+    color: var(--text-secondary);
     text-transform: uppercase;
-    line-height: 1.2;
+    user-select: none;
 }
 
-.tag-bullet {
+.about-status-tag .tag-dot {
     width: 6px;
     height: 6px;
-    background: var(--cyan);
     border-radius: 50%;
+    background: var(--cyan);
     box-shadow: 0 0 8px var(--cyan-glow);
 }
 
-.about-heading {
-    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+/* ===== ASYMMETRIC EDITORIAL SPLIT (NARRATIVE + DOSSIER) ===== */
+.about-editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+}
+
+/* ===== LEFT COLUMN: Developer Narrative ===== */
+.about-narrative-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 0.25rem;
+}
+
+.about-eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+}
+
+.about-intro-heading {
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
     font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.15;
+    letter-spacing: -0.03em;
+    line-height: 1.24;
     color: var(--text-primary);
+    margin: 0 0 1.45rem 0;
+    max-width: 24ch;
+}
+
+.about-bio {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    max-width: 60ch;
+    padding-left: 1.25rem;
+    border-left: 2px solid rgba(0, 217, 255, 0.35);
+}
+
+[data-theme="light"] .about-bio {
+    border-left-color: rgba(2, 132, 199, 0.35);
 }
 
 .about-text-lead {
-    font-size: clamp(1.05rem, 1.6vw, 1.18rem);
-    line-height: 1.7;
-    color: var(--text-primary);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+    line-height: 1.78;
+    color: var(--text-secondary);
+    font-weight: 400;
     margin: 0;
 }
 
 .about-text {
-    font-size: clamp(0.92rem, 1.3vw, 1rem);
-    line-height: 1.7;
+    font-size: clamp(0.95rem, 1.2vw, 1.02rem);
+    line-height: 1.78;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin: 0;
+}
+
+/* ===== RIGHT COLUMN: Organized Profile Dossier ===== */
+.about-dossier-col {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border-hairline);
+    padding-left: clamp(2rem, 4vw, 3.25rem);
+}
+
+.dossier-header-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.about-dossier-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-hairline);
+}
+
+.dossier-item {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    padding: 1.15rem 0.65rem;
+    border-bottom: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.dossier-item:hover {
+    background: rgba(0, 217, 255, 0.03);
+}
+
+[data-theme="light"] .dossier-item:hover {
+    background: rgba(2, 132, 199, 0.04);
+}
+
+.dossier-index {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+    padding-top: 0.15rem;
+}
+
+.dossier-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+
+.dossier-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.dossier-value {
+    font-size: clamp(0.96rem, 1.2vw, 1.04rem);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.dossier-sub {
+    font-size: 0.87rem;
+    line-height: 1.5;
     color: var(--text-secondary);
     margin: 0;
 }
 
-/* Directory Index Table */
-.about-directory-list {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--border-hairline);
-    margin-top: 0.25rem;
-}
-
-.directory-row {
-    display: grid;
-    grid-template-columns: 36px 130px 1fr;
-    gap: clamp(0.75rem, 1.5vw, 1.25rem);
-    align-items: center;
-    padding: 0.82rem 0.5rem;
-    border-bottom: 1px solid var(--border-hairline);
-    border-radius: var(--radius-sm);
-    transition: background-color var(--transition);
-}
-
-.directory-row:hover {
-    background: rgba(0, 240, 255, 0.035);
-}
-
-[data-theme="light"] .directory-row:hover {
-    background: rgba(2, 132, 199, 0.04);
-}
-
-.dir-index {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--cyan);
-    letter-spacing: 0.04em;
-}
-
-.dir-key {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.dir-val {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    letter-spacing: -0.01em;
-}
-
-.dir-link {
-    color: var(--cyan);
-    text-decoration: none;
-    border-bottom: 1px dotted rgba(0, 240, 255, 0.45);
-    transition: color var(--transition), border-color var(--transition);
-}
-
-.dir-link:hover {
-    color: #ffffff;
-    border-bottom-style: solid;
-    border-bottom-color: var(--cyan);
-    text-shadow: 0 0 8px var(--cyan-glow);
-}
-
-[data-theme="light"] .dir-link:hover {
-    color: var(--cyan);
-    border-bottom-color: var(--cyan);
-    text-shadow: none;
-}
-
-/* High-Contrast Technology Badges */
-.skills-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-top: 0.25rem;
-}
-
-.skill-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.48rem;
-    padding: 0.42rem 0.85rem;
-    background: var(--bg-alt);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius-sm);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text-primary);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    transition: border-color var(--transition), color var(--transition), background-color var(--transition), transform var(--transition), box-shadow var(--transition);
-}
-
-.skill-pill i,
-.skill-pill svg {
-    font-size: 1rem;
-    width: 15px;
-    height: 15px;
-    color: var(--cyan);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.skill-pill:hover {
-    border-color: var(--cyan);
-    color: var(--cyan);
-    background: var(--cyan-dim);
-    box-shadow: 0 4px 14px var(--cyan-glow);
-    transform: translateY(-2px);
-}
-
-[data-theme="light"] .skill-pill {
-    background: #ffffff;
-    border-color: rgba(15, 23, 42, 0.14);
-    color: #0f172a;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-}
-
-[data-theme="light"] .skill-pill:hover {
-    border-color: var(--cyan);
-    color: var(--cyan);
-    background: var(--cyan-dim);
-    box-shadow: 0 3px 12px rgba(2, 132, 199, 0.18);
-}
-
-/* CTA Action Buttons (Positioned Close to Main Content) */
-.about-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    margin-top: 0.35rem;
-}
-
-/* Hide legacy elements */
-.about-details-grid,
-.about-bio-card,
-.stats-row,
-.stat-card {
-    display: none !important;
-}
-
 /* ===== RESPONSIVE MEDIA QUERIES ===== */
+/* Tablet: Narrative on Top, Organized 2x2 Profile Dossier Below */
 @media (max-width: 960px) {
-    .about-grid {
+    .about-editorial-grid {
         grid-template-columns: 1fr;
-        gap: 2.75rem;
+        gap: 2.5rem;
     }
 
-    .about-left-col {
-        position: static;
-        max-width: 360px;
-        margin: 0 auto;
-        align-items: center;
+    .about-dossier-col {
+        border-left: none;
+        padding-left: 0;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-hairline);
     }
 
-    .about-photo-wrapper {
-        max-width: 320px;
+    .about-dossier-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem 1.75rem;
+        border-top: none;
     }
 
-    .editorial-stats-strip {
-        max-width: 360px;
+    .dossier-item {
+        padding: 1rem 0.5rem;
     }
 }
 
+/* Mobile: Clean Single-Column Stack */
 @media (max-width: 640px) {
-    .about-grid {
-        gap: 2rem;
+    .about-header-bar {
+        gap: 1rem;
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.75rem;
     }
 
-    .about-lead-card {
-        gap: 1.1rem;
+    .about-bio {
+        padding-left: 1rem;
     }
 
-    .directory-row {
-        grid-template-columns: 28px 100px 1fr;
-        gap: 0.6rem;
-        padding: 0.75rem 0.25rem;
-        font-size: 0.84rem;
+    .about-dossier-col {
+        padding-top: 1.5rem;
     }
 
-    .dir-key {
-        font-size: 0.76rem;
+    .about-dossier-list {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border-top: 1px solid var(--border-hairline);
     }
 
-    .dir-val {
-        font-size: 0.85rem;
-        word-break: break-word;
-    }
-
-    .skills-pills {
-        gap: 0.45rem;
-    }
-
-    .skill-pill {
-        padding: 0.36rem 0.7rem;
-        font-size: 0.74rem;
-    }
-
-    .about-actions {
-        flex-direction: row;
-        gap: 0.65rem;
-        width: 100%;
-    }
-
-    .about-actions .btn {
-        flex: 1;
-        justify-content: center;
-        padding: 0.75rem 1rem;
-        font-size: 0.82rem;
-    }
-}
-
-@media (max-width: 440px) {
-    .directory-row {
-        grid-template-columns: 24px 85px 1fr;
-        gap: 0.45rem;
-    }
-
-    .about-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .about-actions .btn {
-        width: 100%;
+    .dossier-item {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 1rem 0.25rem;
     }
 }
