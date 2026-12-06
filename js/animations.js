@@ -129,7 +129,7 @@
 
     // If reduced motion is requested, reveal all elements immediately and exit
     if (prefersReducedMotion) {
-        document.querySelectorAll('[data-aos], .matrix-col, .project-card, .projects-slider-container, .section-header, .about-eyebrow, .about-intro-heading, .about-bio, .dossier-header-label, .dossier-item, .about-word, .hero-name-line, .info-item, .social-dir-card').forEach((el) => {
+        document.querySelectorAll('[data-aos], .matrix-col, .projects-editorial-layout, .project-list-row-wrap, .projects-preview-col, .section-header, .about-eyebrow, .about-intro-heading, .about-bio, .dossier-header-label, .dossier-item, .about-word, .hero-name-line, .info-item, .social-dir-card').forEach((el) => {
             el.style.opacity = '1';
             el.style.transform = 'none';
         });
@@ -478,53 +478,37 @@
         );
     }
 
-    // 6. PROJECTS SECTION SCROLL-REVERSE SCRUB (Horizontal Slider Container Integration)
+    // 6. PROJECTS SECTION SCROLL-REVERSE SCRUB (Editorial Project List & Preview)
     function initProjectsAnimation() {
-        const sliderContainer = document.querySelector('.projects-slider-container') || document.querySelector('.projects-grid');
-        if (!sliderContainer) return;
+        const editorialLayout = document.querySelector('.projects-editorial-layout');
+        if (!editorialLayout) return;
 
-        const cards = sliderContainer.querySelectorAll('.project-card');
-        const prevBtn = sliderContainer.querySelector('.slider-arrow-prev');
-        const nextBtn = sliderContainer.querySelector('.slider-arrow-next');
-        const dots = document.getElementById('projectsSliderDots');
+        const rowWraps = editorialLayout.querySelectorAll('.project-list-row-wrap');
+        const previewCol = editorialLayout.querySelector('.projects-preview-col');
 
         const projectsTl = gsap.timeline({
             scrollTrigger: {
-                trigger: sliderContainer,
+                trigger: editorialLayout,
                 start: 'top 92%',
-                end: 'top 65%',
+                end: 'top 64%',
                 scrub: 0.8,
                 invalidateOnRefresh: true
             }
         });
 
-        projectsTl.fromTo(sliderContainer,
-            { opacity: 0, y: 32 },
-            { opacity: 1, y: 0, ease: 'power1.out', duration: 0.5 },
-            0
-        );
+        if (rowWraps.length) {
+            projectsTl.fromTo(rowWraps,
+                { opacity: 0, x: -20 },
+                { opacity: 1, x: 0, stagger: 0.06, ease: 'power1.out', duration: 0.45 },
+                0
+            );
+        }
 
-        if (cards.length) {
-            projectsTl.fromTo(cards,
-                { opacity: 0, y: 22 },
-                { opacity: 1, y: 0, stagger: 0.06, ease: 'power1.out', duration: 0.4 },
+        if (previewCol) {
+            projectsTl.fromTo(previewCol,
+                { opacity: 0, y: 26 },
+                { opacity: 1, y: 0, ease: 'power1.out', duration: 0.5 },
                 0.08
-            );
-        }
-
-        if (prevBtn && nextBtn) {
-            projectsTl.fromTo([prevBtn, nextBtn],
-                { opacity: 0, scale: 0.85 },
-                { opacity: 1, scale: 1, stagger: 0.04, ease: 'power1.out', duration: 0.3 },
-                0.15
-            );
-        }
-
-        if (dots) {
-            projectsTl.fromTo(dots,
-                { opacity: 0, y: 15 },
-                { opacity: 1, y: 0, ease: 'power1.out', duration: 0.3 },
-                0.2
             );
         }
     }

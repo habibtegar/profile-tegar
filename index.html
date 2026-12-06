@@ -941,7 +941,7 @@
     </section>
 
     <!-- ===================================================
-         SECTION 4: PROJECTS (Expansive Editorial Showcase)
+         SECTION 4: PROJECTS (Editorial Project List & Preview)
          =================================================== -->
     <section class="projects-section" id="projects">
         <div class="projects-container">
@@ -950,194 +950,54 @@
                     <span class="tag-index">[ 04 ]</span>
                     <span class="tag-label">FEATURED WORKS</span>
                 </div>
-                <h2 class="section-title">Selected <span class="accent-text">Projects.</span></h2>
+                <h2 class="section-title">Selected <span class="accent-text">Works.</span></h2>
                 <p class="section-subtitle">A curated collection of web applications and digital products I have built.</p>
             </div>
 
-            <!-- Expansive Project Showcase Grid (Dynamically Hydrated by js/projects-local.js) -->
-            <!-- Horizontal Projects Slider Container (Hydrated by js/projects-local.js) -->
-            <div class="projects-slider-container" data-aos="fade-up">
-                <button type="button" class="slider-arrow slider-arrow-prev" id="projectsSliderPrev" aria-label="Previous Projects" title="Previous Projects">
-                    <i class='bx bx-chevron-left'></i>
-                </button>
-                <div class="projects-slider-viewport" id="projectsSliderViewport" data-lenis-prevent tabindex="0" role="region" aria-label="Projects Showcase Carousel">
-                    <div class="projects-grid projects-slider-track" id="firebase-projects-grid">
-                        <!-- Project 1: Simas -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="0">
-                    <div class="project-browser-frame">
-                        <div class="browser-header-bar">
-                            <div class="browser-dots">
-                                <span class="browser-dot dot-red"></span>
-                                <span class="browser-dot dot-yellow"></span>
-                                <span class="browser-dot dot-green"></span>
-                            </div>
-                            <span class="browser-address-bar">simas-smkn1ciomas.vercel.app</span>
-                        </div>
-                        <div class="project-image-wrap">
-                            <picture>
-                                <source srcset="img/simas.app.webp" type="image/webp" />
-                                <img src="img/simas.app.png" alt="Simas - School Asset and Student Management React web application preview" loading="lazy" decoding="async" width="600" height="380" />
-                            </picture>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header-meta">
-                            <span class="project-category-badge">[ WEB APP ]</span>
-                        </div>
-                        <h3 class="project-title">Simas</h3>
-                        <p class="project-desc">A comprehensive student management system designed to organize student records, class placements, and academic reports efficiently.</p>
-                        <div class="project-tech-stack">
-                            <span class="tech-chip"><i class='bx bxl-react'></i> <span>React</span></span>
-                            <span class="tech-chip"><i class='bx bxs-zap'></i> <span>Vite</span></span>
-                            <span class="tech-chip"><i class='bx bxl-tailwind-css'></i> <span>Tailwind CSS</span></span>
-                            <span class="tech-chip"><i class='bx bx-transfer-alt'></i> <span>REST API</span></span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://simas-smkn1ciomas.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-live">
-                                <i class='bx bx-link-external'></i>
-                                <span>Live Preview</span>
-                            </a>
-                            <a href="https://github.com/habibtegar/simas-react" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-code">
-                                <i class='bx bxl-github'></i>
-                                <span>Source Code</span>
-                            </a>
-                        </div>
-                    </div>
+            <!-- Editorial Two-Area Project List & Interactive Preview (Hydrated by js/projects-local.js) -->
+            <div class="projects-editorial-layout" id="projectsEditorialLayout" data-aos="fade-up">
+                <!-- Left Area: Interactive Editorial Project List -->
+                <div class="projects-list-col">
+                    <div class="projects-list" id="projectsEditorialList" role="list" aria-label="Selected Works"></div>
                 </div>
 
-                <!-- Project 2: Cineva -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-browser-frame">
-                        <div class="browser-header-bar">
-                            <div class="browser-dots">
-                                <span class="browser-dot dot-red"></span>
-                                <span class="browser-dot dot-yellow"></span>
-                                <span class="browser-dot dot-green"></span>
+                <!-- Right Area: Minimalist Browser Frame Preview & Project Details -->
+                <div class="projects-preview-col">
+                    <div class="projects-preview-panel" id="projectsPreviewPanel" aria-live="polite">
+                        <div class="project-browser-frame preview-browser-frame">
+                            <div class="browser-header-bar">
+                                <div class="browser-dots" aria-hidden="true">
+                                    <span class="browser-dot dot-red"></span>
+                                    <span class="browser-dot dot-yellow"></span>
+                                    <span class="browser-dot dot-green"></span>
+                                </div>
+                                <span class="browser-address-bar" id="previewAddressBar">simas-smkn1ciomas.app</span>
+                                <div class="preview-nav-controls">
+                                    <button type="button" class="preview-nav-btn" id="previewPrevBtn" aria-label="Previous project" title="Previous project">
+                                        <i class='bx bx-chevron-left'></i>
+                                    </button>
+                                    <span class="preview-nav-counter" id="previewCounter">01 / 05</span>
+                                    <button type="button" class="preview-nav-btn" id="previewNextBtn" aria-label="Next project" title="Next project">
+                                        <i class='bx bx-chevron-right'></i>
+                                    </button>
+                                </div>
                             </div>
-                            <span class="browser-address-bar">cineva-movie.vercel.app</span>
+                            <div class="project-image-wrap preview-image-stage" id="previewImageStage"></div>
                         </div>
-                        <div class="project-image-wrap">
-                            <picture>
-                                <source srcset="img/cinevanew.webp" type="image/webp" />
-                                <img src="img/cinevanew.png" alt="Cineva - Movie Exploration and TMDB API Streaming Information Platform preview" loading="lazy" decoding="async" width="600" height="380" />
-                            </picture>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header-meta">
-                            <span class="project-category-badge">[ API INTEGRATION ]</span>
-                        </div>
-                        <h3 class="project-title">Cineva</h3>
-                        <p class="project-desc">A responsive movie exploration platform integrating public APIs for real-time trending titles, detailed overviews, and search filters.</p>
-                        <div class="project-tech-stack">
-                            <span class="tech-chip"><i class='bx bxl-react'></i> <span>React</span></span>
-                            <span class="tech-chip"><i class='bx bxs-zap'></i> <span>Vite</span></span>
-                            <span class="tech-chip"><i class='bx bx-transfer-alt'></i> <span>TMDB API</span></span>
-                            <span class="tech-chip"><i class='bx bxl-tailwind-css'></i> <span>Tailwind CSS</span></span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://cineva-movie.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-live">
-                                <i class='bx bx-link-external'></i>
-                                <span>Live Preview</span>
-                            </a>
-                            <a href="https://github.com/habibtegar/Cineva" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-code">
-                                <i class='bx bxl-github'></i>
-                                <span>Source Code</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Project 3: Smart School -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-browser-frame">
-                        <div class="browser-header-bar">
-                            <div class="browser-dots">
-                                <span class="browser-dot dot-red"></span>
-                                <span class="browser-dot dot-yellow"></span>
-                                <span class="browser-dot dot-green"></span>
+                        <div class="preview-details" id="previewDetails">
+                            <div class="preview-meta-row">
+                                <span class="project-category-badge" id="previewCategory">WEB APP</span>
+                                <span class="preview-index-tag" id="previewIndexTag">NO. 01</span>
                             </div>
-                            <span class="browser-address-bar">sdnlaladon3.biz.id</span>
-                        </div>
-                        <div class="project-image-wrap">
-                            <picture>
-                                <source srcset="img/smartschool.webp" type="image/webp" />
-                                <img src="img/smartschool.png" alt="Smart School - SDN Laladon 03 School Profile &amp; Academic Management Portal preview" loading="lazy" decoding="async" width="600" height="380" />
-                            </picture>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header-meta">
-                            <span class="project-category-badge">[ FULL STACK ]</span>
-                        </div>
-                        <h3 class="project-title">Smart School</h3>
-                        <p class="project-desc">An institutional web portal and school profile system designed for SD Negeri Laladon 3 to publish academic information and news.</p>
-                        <div class="project-tech-stack">
-                            <span class="tech-chip"><i class='bx bxl-php'></i> <span>PHP</span></span>
-                            <span class="tech-chip"><i class='bx bxl-bootstrap'></i> <span>Bootstrap</span></span>
-                            <span class="tech-chip"><i class='bx bx-data'></i> <span>MySQL</span></span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://sdnlaladon3.biz.id/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-live">
-                                <i class='bx bx-link-external'></i>
-                                <span>Live Preview</span>
-                            </a>
-                            <a href="https://github.com/rafiqialthafr/sdn_laladon03" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-code">
-                                <i class='bx bxl-github'></i>
-                                <span>Source Code</span>
-                            </a>
+                            <h3 class="preview-title" id="previewTitle">Simas</h3>
+                            <p class="preview-desc" id="previewDesc"></p>
+                            <div class="project-tech-stack" id="previewTechStack"></div>
+                            <div class="project-actions" id="previewActions"></div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Project 4: Kopi Senja -->
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-browser-frame">
-                        <div class="browser-header-bar">
-                            <div class="browser-dots">
-                                <span class="browser-dot dot-red"></span>
-                                <span class="browser-dot dot-yellow"></span>
-                                <span class="browser-dot dot-green"></span>
-                            </div>
-                            <span class="browser-address-bar">kopisenja.app</span>
-                        </div>
-                        <div class="project-image-wrap">
-                            <picture>
-                                <source srcset="img/kopisenja.webp" type="image/webp" />
-                                <img src="img/kopisenja.png" alt="Kopi Senja - Coffee Shop Digital Web Experience preview" loading="lazy" decoding="async" width="600" height="380" onerror="this.src='img/placeholder.png'" />
-                            </picture>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header-meta">
-                            <span class="project-category-badge">[ LANDING PAGE ]</span>
-                        </div>
-                        <h3 class="project-title">Kopi Senja</h3>
-                        <p class="project-desc">A warm and aesthetic coffee shop digital web experience featuring interactive product highlights, pricing, and modern responsive branding.</p>
-                        <div class="project-tech-stack">
-                            <span class="tech-chip"><i class='bx bxl-html5'></i> <span>HTML5</span></span>
-                            <span class="tech-chip"><i class='bx bxl-css3'></i> <span>CSS3</span></span>
-                            <span class="tech-chip"><i class='bx bxl-javascript'></i> <span>JavaScript</span></span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://habibtegar.github.io/kopisenja/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-live">
-                                <i class='bx bx-link-external'></i>
-                                <span>Live Preview</span>
-                            </a>
-                            <a href="https://github.com/habibtegar/kopisenja" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-project-code">
-                                <i class='bx bxl-github'></i>
-                                <span>Source Code</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                    </div>
-                </div>
-                <button type="button" class="slider-arrow slider-arrow-next" id="projectsSliderNext" aria-label="Next Projects" title="Next Projects">
-                    <i class='bx bx-chevron-right'></i>
-                </button>
             </div>
-            <div class="projects-slider-dots" id="projectsSliderDots" role="tablist" aria-label="Projects Pagination"></div>
 
             <!-- Call-to-Action: See More on GitHub -->
             <div class="projects-cta-wrap" data-aos="fade-up">
